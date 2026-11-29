@@ -1,6 +1,7 @@
 # Loop de treinamento LOFO: treina em 3 talhões, testa em grao_40
 
 import sys
+import csv
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -134,6 +135,12 @@ def treinar():
     melhor_dice = 0.0
     melhor_epoch = 0
 
+    # ── Log CSV por época ────────────────────────────────────────────────────
+    log_path = OUTPUTS_DIR / "treinamento_log.csv"
+    log_file = open(log_path, "w", newline="", encoding="utf-8")
+    writer   = csv.writer(log_file)
+    writer.writerow(["epoch", "train_loss", "val_loss", "val_dice", "val_iou"])
+
     for epoch in range(1, EPOCHS + 1):
         # — Treino —
         modelo.train()
@@ -151,13 +158,27 @@ def treinar():
 
         # — Validação —
         modelo.eval()
-        dice_val = 0.0
+        dice_val  = 0.0
+        iou_val   = 0.0
+        perda_val = 0.0
         with torch.no_grad():
             for x, y in dl_val:
                 x, y = x.to(DEVICE), y.to(DEVICE)
                 pred = modelo(x)
-                dice_val += dice_score(pred, y)
-        dice_val /= len(dl_val)
+                perda_val += perda_combinada(pred, y).item()
+                dice_val  += dice_score(pred, y)
+                iou_val   += iou_score(pred, y)
+        dice_val  /= len(dl_val)
+        iou_val   /= len(dl_val)
+        perda_val /= len(dl_val)
+
+        # salva linha no CSV (flush imediato — protege contra interrupção)
+        writer.writerow([epoch,
+                         round(perda_ep, 6),
+                         round(perda_val, 6),
+                         round(dice_val, 6),
+                         round(iou_val, 6)])
+        log_file.flush()
 
         scheduler.step(dice_val)
 
@@ -168,9 +189,14 @@ def treinar():
 
         if epoch % 10 == 0 or epoch == 1:
             print(f"Epoch {epoch:3d}/{EPOCHS} | "
-                  f"perda: {perda_ep:.4f} | "
-                  f"dice_val: {dice_val:.4f} | "
+                  f"train_loss: {perda_ep:.4f} | "
+                  f"val_loss: {perda_val:.4f} | "
+                  f"val_dice: {dice_val:.4f} | "
+                  f"val_iou: {iou_val:.4f} | "
                   f"melhor: {melhor_dice:.4f} (epoch {melhor_epoch})")
+
+    log_file.close()
+    print(f"\nLog de treinamento salvo em: {log_path}")
 
     # — Teste final no talhão reservado —
     print(f"\n=== Teste final: {TALHAO_TESTE} ===")

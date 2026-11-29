@@ -1,0 +1,86 @@
+Dispositivo: cpu
+Talhões de treino : ['grao_40', 'grao_conv', 'silagem_40']
+Talhão de teste   : silagem_conv
+
+  Dataset '['grao_40', 'grao_conv', 'silagem_40']': 204 amostras
+  Dataset '['silagem_conv']': 68 amostras
+Epoch   1/50 | train_loss: 0.7703 | val_loss: 0.7683 | val_dice: 0.3105 | val_iou: 0.1998 | melhor: 0.3105 (epoch 1)
+Epoch  10/50 | train_loss: 0.4680 | val_loss: 0.4812 | val_dice: 0.7752 | val_iou: 0.6570 | melhor: 0.7851 (epoch 9)
+Epoch  20/50 | train_loss: 0.2210 | val_loss: 0.2558 | val_dice: 0.8375 | val_iou: 0.7335 | melhor: 0.8449 (epoch 19)
+Epoch  30/50 | train_loss: 0.1355 | val_loss: 0.2344 | val_dice: 0.6421 | val_iou: 0.4984 | melhor: 0.8897 (epoch 23)
+Epoch  40/50 | train_loss: 0.0966 | val_loss: 0.0950 | val_dice: 0.9059 | val_iou: 0.8355 | melhor: 0.9059 (epoch 40)
+Epoch  50/50 | train_loss: 0.1041 | val_loss: 0.0927 | val_dice: 0.8939 | val_iou: 0.8200 | melhor: 0.9059 (epoch 40)
+
+Log de treinamento salvo em: C:\Users\User\farmlab-phenoscan\outputs\treinamento_log.csv
+
+=== Teste final: silagem_conv ===
+Dice Score : 0.9219
+IoU Score  : 0.8682
+
+Modelo salvo em: C:\Users\User\farmlab-phenoscan\outputs\modelo_melhor.pt
+
+-----------------------------------------------------------------------
+Dispositivo: cpu
+Talhões de treino : ['silagem_conv', 'grao_40', 'silagem_40']
+Talhão de teste   : grao_conv
+
+  Dataset '['silagem_conv', 'grao_40', 'silagem_40']': 204 amostras
+  Dataset '['grao_conv']': 68 amostras
+Epoch   1/50 | train_loss: 0.7714 | val_loss: 0.7615 | val_dice: 0.1924 | val_iou: 0.1111 | melhor: 0.1924 (epoch 1)
+Epoch  10/50 | train_loss: 0.4924 | val_loss: 0.4414 | val_dice: 0.8471 | val_iou: 0.7472 | melhor: 0.8471 (epoch 10)
+Epoch  20/50 | train_loss: 0.2551 | val_loss: 0.2124 | val_dice: 0.7294 | val_iou: 0.5925 | melhor: 0.9255 (epoch 17)
+Epoch  30/50 | train_loss: 0.1194 | val_loss: 0.0900 | val_dice: 0.9115 | val_iou: 0.8469 | melhor: 0.9255 (epoch 17)
+Epoch  40/50 | train_loss: 0.0907 | val_loss: 0.0718 | val_dice: 0.9287 | val_iou: 0.8727 | melhor: 0.9334 (epoch 39)
+Epoch  50/50 | train_loss: 0.1206 | val_loss: 0.0682 | val_dice: 0.9285 | val_iou: 0.8715 | melhor: 0.9334 (epoch 39)
+
+Log de treinamento salvo em: C:\Users\User\farmlab-phenoscan\outputs\treinamento_log.csv
+
+=== Teste final: grao_conv ===
+Dice Score : 0.8795
+IoU Score  : 0.8063
+
+Modelo salvo em: C:\Users\User\farmlab-phenoscan\outputs\modelo_melhor.pt
+
+------------------------------------------------------------------------
+
+Dispositivo: cpu
+Talhões de treino : ['silagem_conv', 'grao_40', 'grao_conv']
+Talhão de teste   : silagem_40
+
+  Dataset '['silagem_conv', 'grao_40', 'grao_conv']': 204 amostras
+  Dataset '['silagem_40']': 68 amostras
+Epoch   1/50 | train_loss: 0.7684 | val_loss: 0.7437 | val_dice: 0.6345 | val_iou: 0.4880 | melhor: 0.6345 (epoch 1)
+Epoch  10/50 | train_loss: 0.4785 | val_loss: 0.4122 | val_dice: 0.8107 | val_iou: 0.6984 | melhor: 0.8404 (epoch 8)
+Epoch  20/50 | train_loss: 0.2358 | val_loss: 0.1943 | val_dice: 0.7456 | val_iou: 0.6644 | melhor: 0.8799 (epoch 19)
+Epoch  30/50 | train_loss: 0.1286 | val_loss: 0.1008 | val_dice: 0.8664 | val_iou: 0.7820 | melhor: 0.9158 (epoch 25)
+Epoch  40/50 | train_loss: 0.0741 | val_loss: 0.0629 | val_dice: 0.9173 | val_iou: 0.8594 | melhor: 0.9393 (epoch 39)
+Epoch  50/50 | train_loss: 0.1070 | val_loss: 0.0698 | val_dice: 0.8926 | val_iou: 0.8259 | melhor: 0.9393 (epoch 39)
+
+Log de treinamento salvo em: C:\Users\User\farmlab-phenoscan\outputs\treinamento_log.csv
+
+=== Teste final: silagem_40 ===
+Dice Score : 0.7409
+IoU Score  : 0.6789
+
+Modelo salvo em: C:\Users\User\farmlab-phenoscan\outputs\modelo_melhor.pt
+------------------------------------------------------------------------
+dispositivo: cpu
+Talhões de treino : ['silagem_conv', 'grao_conv', 'silagem_40']
+Talhão de teste   : grao_40
+
+  Dataset '['silagem_conv', 'grao_conv', 'silagem_40']': 204 amostras
+  Dataset '['grao_40']': 68 amostras
+Epoch   1/50 | train_loss: 0.7668 | val_loss: 0.7562 | val_dice: 0.2770 | val_iou: 0.1781 | melhor: 0.2770 (epoch 1)
+Epoch  10/50 | train_loss: 0.4770 | val_loss: 0.4443 | val_dice: 0.8192 | val_iou: 0.7015 | melhor: 0.8192 (epoch 10)
+Epoch  20/50 | train_loss: 0.2343 | val_loss: 0.2227 | val_dice: 0.7308 | val_iou: 0.5896 | melhor: 0.8792 (epoch 14)
+Epoch  30/50 | train_loss: 0.1200 | val_loss: 0.1230 | val_dice: 0.8925 | val_iou: 0.8101 | melhor: 0.9055 (epoch 23)
+Epoch  40/50 | train_loss: 0.0971 | val_loss: 0.1012 | val_dice: 0.8928 | val_iou: 0.8113 | melhor: 0.9248 (epoch 33)
+Epoch  50/50 | train_loss: 0.1300 | val_loss: 0.0880 | val_dice: 0.9227 | val_iou: 0.8588 | melhor: 0.9248 (epoch 33)
+
+Log de treinamento salvo em: C:\Users\User\farmlab-phenoscan\outputs\treinamento_log.csv
+
+=== Teste final: grao_40 ===
+Dice Score : 0.8372
+IoU Score  : 0.7474
+
+Modelo salvo em: C:\Users\User\farmlab-phenoscan\outputs\modelo_melhor.pt
