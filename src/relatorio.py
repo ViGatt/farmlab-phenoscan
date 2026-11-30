@@ -24,6 +24,18 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 load_dotenv()
 
 from config import TALHOES, FASES_SAFRA
+
+import re
+
+def limpar_markdown(texto: str) -> str:
+    """Remove marcação Markdown do texto gerado pelo LLM."""
+    texto = re.sub(r'\*\*(.+?)\*\*', r'\1', texto)   # **negrito**
+    texto = re.sub(r'\*(.+?)\*',     r'\1', texto)   # *itálico*
+    texto = re.sub(r'__(.+?)__',     r'\1', texto)   # __negrito__
+    texto = re.sub(r'_(.+?)_',       r'\1', texto)   # _itálico_
+    texto = re.sub(r'^#{1,6}\s*',    '',    texto, flags=re.MULTILINE)  # # títulos
+    texto = re.sub(r'^[-*]\s+',      '',    texto, flags=re.MULTILINE)  # listas
+    return texto.strip()
 from inferencia import inferir_talhao_data   # ← chama direto, sem .npz
 
 # ── Configurações ─────────────────────────────────────────────────────────────
@@ -224,7 +236,7 @@ def gerar_pdf(resultado: dict, secoes: dict) -> Path:
             continue
         elementos.append(Paragraph(titulo_secao, estilo_secao))
         for paragrafo in texto.split("\n"):
-            paragrafo = paragrafo.strip()
+            paragrafo = limpar_markdown(paragrafo.strip())
             if paragrafo:
                 elementos.append(Paragraph(paragrafo, estilo_corpo))
 
